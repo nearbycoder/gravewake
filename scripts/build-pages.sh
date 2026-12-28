@@ -71,6 +71,8 @@ sed -e "s/__WASM__/gravewake_bg.wasm.gz?v=$commit/" \
 # never runs old glue from the browser cache.
 sed -i "s#\"./gravewake.js\"#\"./gravewake.js?v=$commit\"#" "$out/index.html"
 cp web/icon.png "$out/icon.png"
+# What a phone needs to install the page as an app.
+cp web/manifest.webmanifest web/icon-*.png web/apple-touch-icon.png "$out/"
 touch "$out/.nojekyll"
 
 echo "Built $out for $commit:"
